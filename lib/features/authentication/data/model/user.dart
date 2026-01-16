@@ -50,7 +50,7 @@ class AppUser {
           ? PersonalityTypeExtension.fromString(map['personality_type'])
           : null,
 
-      highestEducation: map['highest_education'],
+      highestEducation: map['highest_education_level'],
 
       createdAt: map['created_at'] != null
           ? DateTime.parse(map['created_at'])
@@ -72,7 +72,7 @@ class AppUser {
       'relationship_status': relationshipStatus,
       'birthday': birthday?.toIso8601String(),
       'personality_type': personalityType?.value,
-      'highest_education': highestEducation,
+      'highest_education_level': highestEducation,
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
     };

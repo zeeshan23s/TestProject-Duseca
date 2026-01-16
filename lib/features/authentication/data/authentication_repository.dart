@@ -16,6 +16,7 @@ class SupabaseAuthRepository {
     required String personalityType,
     required String highestEducation,
   }) async {
+    // 1️⃣ Sign up with Supabase Auth
     final authRes = await supabase.auth.signUp(
       email: email,
       password: password,
@@ -28,25 +29,26 @@ class SupabaseAuthRepository {
 
     final userId = authRes.user!.id;
 
-    /// Save profile row
-    final insertRes = await supabase.from('profiles').insert({
-      'id': userId,
-      'email': email,
-      'username': username,
-      'ethnicity': ethnicity,
-      'gender': gender,
-      'relationship_status': relationshipStatus,
-      'birthday': birthday.toIso8601String(),
-      'personality_type': personalityType,
-      'highest_education': highestEducation,
-    });
-
-    if (insertRes.error != null) {
-      throw Exception('Failed to save profile data.');
+    // 2️⃣ Save profile row
+    try {
+      await supabase.from('users').insert({
+        'id': userId,
+        'email': email,
+        'username': username,
+        'ethnicity': ethnicity,
+        'gender': gender,
+        'relationship_status': relationshipStatus,
+        'birthday': birthday.toIso8601String(),
+        'personality_type': personalityType,
+        'highest_education_level': highestEducation,
+      });
+    } catch (e) {
+      throw Exception('Failed to save profile data: $e');
     }
 
+    // 3️⃣ Fetch the created profile
     final profile = await supabase
-        .from('profiles')
+        .from('users')
         .select()
         .eq('id', userId)
         .single();
@@ -71,7 +73,7 @@ class SupabaseAuthRepository {
     }
 
     final profile = await supabase
-        .from('profiles')
+        .from('users')
         .select()
         .eq('id', user.id)
         .single();
